@@ -9,6 +9,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// The excuse itself: one sentence, 99 characters. It works because the
+// setup is mundane (a stalled lift) and the punch is a social rule nobody
+// would dare break (you don't walk out on a live solo), so it reads as
+// something a real person could actually say while still landing a laugh.
+// Keep it a single sentence with no stock traffic / alarm / bus wording.
 const EXCUSE =
   "Sorry I'm late — my lift stalled between floors with a trombonist, and you don't walk out mid-solo.";
 
@@ -36,6 +41,10 @@ function validate(line: string): { chars: number; bytes: number; words: number }
   const words = line.split(/\s+/).filter((token) => /\p{L}/u.test(token)).length;
   if (words < 5 || words > 40) {
     fail(`the excuse is ${words} words; a one-line excuse should be 5-40 words`);
+  }
+  // It must actually be an excuse for being late, not just any funny line.
+  if (!/\blate\b/i.test(line)) {
+    fail("the excuse never says it is late");
   }
   return { chars, bytes, words };
 }
